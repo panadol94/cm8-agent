@@ -53,4 +53,5 @@ USER nextjs
 EXPOSE 3000
 ENV PORT=3000
 
-CMD ["sh", "-c", "node init-db.mjs && node node_modules/.bin/next start"]
+# Match the established production command; initialization is not part of app startup.
+CMD ["node", "node_modules/.bin/next", "start"]

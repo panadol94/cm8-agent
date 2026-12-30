@@ -3644,6 +3644,12 @@ ul {
   display: none;
 }
 
+/* Keep keyboard-focused actions clear of the fixed navigation and chat rail. */
+.agent-cta-actions a,
+.register-form .register-toggle {
+  scroll-margin-block-end: calc(168px + env(safe-area-inset-bottom, 0px));
+}
+
 /* â”€â”€ Padding for bottom nav â”€â”€ */
 main {
   padding-bottom: 80px;

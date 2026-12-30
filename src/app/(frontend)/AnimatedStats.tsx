@@ -51,29 +51,9 @@ function useCountUp(end: number, duration = 2000, prefix = '', suffix = '') {
   return { ref, display }
 }
 
-/* ── Live join counter that randomly increments ── */
-function useLiveCounter(base: number) {
-  const [count, setCount] = useState(base)
-
-  useEffect(() => {
-    // Random increment every 8–15 seconds
-    const tick = () => {
-      const delay = 8000 + Math.random() * 7000
-      setTimeout(() => {
-        setCount((c) => c + 1)
-        tick()
-      }, delay)
-    }
-    tick()
-  }, [])
-
-  return count
-}
-
 export default function AnimatedStats() {
   const agents = useCountUp(527, 2000, '', '+')
   const commission = useCountUp(2300000, 2500, 'RM', '+')
-  const liveCount = useLiveCounter(12)
 
   return (
     <div className="agent-cta-stats">
@@ -92,10 +72,8 @@ export default function AnimatedStats() {
       </div>
       <div className="cta-stat-divider"></div>
       <div className="cta-stat">
-        <span className="cta-stat-pulse">
-          <span className="pulse-dot"></span> LIVE
-        </span>
-        <span className="cta-stat-label">{liveCount} baru join hari ini</span>
+        <span className="cta-stat-status">Belum tersedia</span>
+        <span className="cta-stat-label">Pendaftaran hari ini</span>
       </div>
     </div>
   )

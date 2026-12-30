@@ -232,7 +232,7 @@ export default function RegisterGate({ onVerified }: RegisterGateProps) {
         {/* === STEP 1: Phone === */}
         {step === 'phone' && (
           <div className="register-form">
-            <label className="register-label">Nombor Telefon</label>
+            <label className="register-label" htmlFor="register-phone">Nombor Telefon</label>
             <div className="phone-input-row">
               <div className="country-selector">
                 {COUNTRIES.map((c) => (
@@ -251,6 +251,7 @@ export default function RegisterGate({ onVerified }: RegisterGateProps) {
               <div className="phone-field">
                 <span className="phone-prefix">{country.code}</span>
                 <input
+                  id="register-phone"
                   type="tel"
                   className="phone-input"
                   placeholder={country.placeholder}
